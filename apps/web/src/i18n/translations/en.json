@@ -22758,5 +22758,25 @@
   "f2080582917f7c35": "Screen size",
   "6b900f54afb0a6c9": "Zoom",
   "5529db7f4add0648": "Pose",
-  "e3fb9d9b17411f19": "Rotate"
+  "e3fb9d9b17411f19": "Rotate",
+  "f080f63801e51077": "Open in diff tool",
+  "c5557d31b84405b2": "Open in diff tool (read-only)",
+  "6cbc88922f77a5ae": "The diff tool reported an error",
+  "596619000ccb0155": "Couldn't open the diff tool",
+  "4ee02ec32e567675": "None of these files could be read.",
+  "e44e7bc0939b9d55": [["path"], " changed on the server"],
+  "c7ef6fa7659ec242": "Your save from the diff tool wasn't written.",
+  "12f4397232fcd4d8": "Overwrite",
+  "da10fa4ca668f96f": ["Couldn't save ", ["path"]],
+  "59c2e19afccaebe2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Left out ", ["count"], " file"],
+        "other": ["Left out ", ["count"], " files"]
+      }
+    ]
+  ],
+  "bb4724a0cf2d3644": "Binary files and files over 1 MB can't be opened."
 }

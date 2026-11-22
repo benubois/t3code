@@ -22893,5 +22893,25 @@
   "f2080582917f7c35": "Skärmstorlek",
   "6b900f54afb0a6c9": "Zoom",
   "5529db7f4add0648": "Läge",
-  "e3fb9d9b17411f19": "Rotera"
+  "e3fb9d9b17411f19": "Rotera",
+  "f080f63801e51077": "Öppna i diffverktyg",
+  "c5557d31b84405b2": "Öppna i diffverktyg (skrivskyddad)",
+  "6cbc88922f77a5ae": "Diffverktyget rapporterade ett fel",
+  "596619000ccb0155": "Kunde inte öppna diffverktyget",
+  "4ee02ec32e567675": "Ingen av filerna kunde läsas.",
+  "e44e7bc0939b9d55": [["path"], " ändrades på servern"],
+  "c7ef6fa7659ec242": "Det du sparade i diffverktyget skrevs inte.",
+  "12f4397232fcd4d8": "Skriv över",
+  "da10fa4ca668f96f": ["Kunde inte spara ", ["path"]],
+  "59c2e19afccaebe2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Utelämnade ", ["count"], " fil"],
+        "other": ["Utelämnade ", ["count"], " filer"]
+      }
+    ]
+  ],
+  "bb4724a0cf2d3644": "Binära filer och filer över 1 MB kan inte öppnas."
 }
