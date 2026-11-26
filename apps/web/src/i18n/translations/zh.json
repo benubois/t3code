@@ -21505,5 +21505,8 @@
       }
     ]
   ],
-  "bb4724a0cf2d3644": "二进制文件和超过 1 MB 的文件无法打开。"
+  "bb4724a0cf2d3644": "二进制文件和超过 1 MB 的文件无法打开。",
+  "1a6bd0ff85db976c": ["已安装 T3 Code ", ["version"]],
+  "b4377bee490be9dd": ["请在其所在的 Mac 上将 T3 Code 更新到 ", ["version"]],
+  "0caefc92cf024a2a": ["将 T3 Code 更新到 ", ["version"]]
 }

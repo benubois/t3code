@@ -22913,5 +22913,8 @@
       }
     ]
   ],
-  "bb4724a0cf2d3644": "Binära filer och filer över 1 MB kan inte öppnas."
+  "bb4724a0cf2d3644": "Binära filer och filer över 1 MB kan inte öppnas.",
+  "1a6bd0ff85db976c": ["T3 Code ", ["version"], " är installerat"],
+  "b4377bee490be9dd": ["Uppdatera T3 Code till ", ["version"], " på dess Mac"],
+  "0caefc92cf024a2a": ["Uppdatera T3 Code till ", ["version"]]
 }

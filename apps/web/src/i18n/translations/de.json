@@ -23139,5 +23139,8 @@
       }
     ]
   ],
-  "bb4724a0cf2d3644": "Binärdateien und Dateien über 1 MB können nicht geöffnet werden."
+  "bb4724a0cf2d3644": "Binärdateien und Dateien über 1 MB können nicht geöffnet werden.",
+  "1a6bd0ff85db976c": ["T3 Code ", ["version"], " ist installiert"],
+  "b4377bee490be9dd": ["T3 Code auf seinem Mac auf ", ["version"], " aktualisieren"],
+  "0caefc92cf024a2a": ["T3 Code auf ", ["version"], " aktualisieren"]
 }

@@ -23175,5 +23175,8 @@
       }
     ]
   ],
-  "bb4724a0cf2d3644": "Les fichiers binaires et ceux de plus de 1 Mo ne peuvent pas être ouverts."
+  "bb4724a0cf2d3644": "Les fichiers binaires et ceux de plus de 1 Mo ne peuvent pas être ouverts.",
+  "1a6bd0ff85db976c": ["T3 Code ", ["version"], " est installé"],
+  "b4377bee490be9dd": ["Mettez à jour T3 Code vers ", ["version"], " sur son Mac"],
+  "0caefc92cf024a2a": ["Mettre à jour T3 Code vers ", ["version"]]
 }

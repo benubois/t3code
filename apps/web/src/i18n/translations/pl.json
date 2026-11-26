@@ -24707,5 +24707,8 @@
       }
     ]
   ],
-  "bb4724a0cf2d3644": "Nie można otworzyć plików binarnych ani plików większych niż 1 MB."
+  "bb4724a0cf2d3644": "Nie można otworzyć plików binarnych ani plików większych niż 1 MB.",
+  "1a6bd0ff85db976c": ["T3 Code ", ["version"], " jest zainstalowany"],
+  "b4377bee490be9dd": ["Zaktualizuj T3 Code do ", ["version"], " na jego Macu"],
+  "0caefc92cf024a2a": ["Zaktualizuj T3 Code do ", ["version"]]
 }
