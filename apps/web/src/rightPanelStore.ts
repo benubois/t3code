@@ -51,7 +51,13 @@ export interface DeviceTabTarget {
 export type RightPanelSurface =
   | { id: `browser:${string}`; kind: "preview"; resourceId: string }
   | { id: "browser:new"; kind: "preview"; resourceId: null }
-  | { id: "device" | `device:${string}`; kind: "device"; target?: DeviceTabTarget; title?: string }
+  | {
+      id: "device" | `device:${string}`;
+      kind: "device";
+      target?: DeviceTabTarget;
+      title?: string;
+      toolsOpen?: boolean;
+    }
   | {
       id: `terminal:${string}`;
       kind: "terminal";
@@ -214,6 +220,7 @@ interface RightPanelStoreState {
   setLinkedThreadTitle: (ref: ScopedThreadRef, surfaceId: string, title: string) => void;
   openDevice: (ref: ScopedThreadRef, target: DeviceTabTarget, automatic?: boolean) => void;
   renameDevice: (ref: ScopedThreadRef, surfaceId: string, title: string) => void;
+  setDeviceToolsOpen: (ref: ScopedThreadRef, surfaceId: string, toolsOpen: boolean) => void;
   openBrowser: (ref: ScopedThreadRef, tabId: string | null) => void;
   openFile: (
     ref: ScopedThreadRef,
@@ -1101,6 +1108,23 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
             ),
           })),
         ),
+      setDeviceToolsOpen: (ref, surfaceId, toolsOpen) =>
+        set((state) => {
+          const threadKey = scopedThreadKey(ref);
+          const existing = state.byThreadKey[threadKey]?.surfaces.find(
+            (surface) => surface.id === surfaceId,
+          );
+          if (existing?.kind !== "device" || (existing.toolsOpen ?? false) === toolsOpen)
+            return state;
+          return automaticUpdate(state, threadKey, (current) => ({
+            ...current,
+            surfaces: current.surfaces.map((surface) =>
+              surface.id === surfaceId && surface.kind === "device"
+                ? { ...surface, toolsOpen }
+                : surface,
+            ),
+          }));
+        }),
       openBrowser: (ref, tabId) =>
         set((state) =>
           userAction(state, scopedThreadKey(ref), (current) => {

@@ -38,9 +38,12 @@ export function DeviceWorkspace(props: {
   onFloat: () => void;
   onClose: () => void;
   onPowerOff: () => void;
+  /** Kept on the device tab, so it survives switching tabs and threads. */
+  toolsOpen: boolean;
+  onToolsOpenChange: (open: boolean) => void;
 }) {
   const gt = useGT();
-  const [toolsOpen, setToolsOpen] = useState(false);
+  const { toolsOpen, onToolsOpenChange: setToolsOpen } = props;
   const [axOverlay, setAxOverlay] = useState(false);
   const [screenshotPending, setScreenshotPending] = useState(false);
   const [screenshotError, setScreenshotError] = useState<string | null>(null);

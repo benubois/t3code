@@ -302,6 +302,12 @@ export function DevicePanel(props: {
               onFloat={floatActive}
               onClose={() => closeActive(false)}
               onPowerOff={() => closeActive(true)}
+              toolsOpen={props.surface.toolsOpen === true}
+              onToolsOpenChange={(open) =>
+                useRightPanelStore
+                  .getState()
+                  .setDeviceToolsOpen(props.threadRef, props.surface.id, open)
+              }
             />
           ) : loading ? (
             <DeviceLoadingView

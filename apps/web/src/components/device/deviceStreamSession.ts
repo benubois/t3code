@@ -12,7 +12,7 @@ import { Atom } from "effect/reactivity";
 
 import { m } from "~/i18n/messages";
 import { refreshDeviceHubAccess } from "~/state/device";
-import { deviceStreamScreenAtom } from "./deviceStreamScreen";
+import { deviceScreenKey, deviceStreamScreenAtom } from "./deviceStreamScreen";
 
 export interface DeviceStreamState {
   readonly status: DeviceStreamStatus;
@@ -63,6 +63,10 @@ export const IDLE_DEVICE_STREAM_STATE: DeviceStreamState = {
   phoneUnavailable: false,
 };
 
+// iOS reports orientation on the input socket, often after the first frame. A view that
+// remounts (switching tabs or threads) starts from the last screen so it does not flip.
+const lastScreenByDevice = new Map<string, DeviceScreenSize>();
+
 /** The session one view streams, null while it streams nothing. Reading it does not keep the stream alive. */
 export const deviceViewSessionAtom = Atom.family((viewId: string) =>
   Atom.make<DeviceStreamSession | null>(null).pipe(Atom.withLabel(`device-view-session:${viewId}`)),
@@ -79,7 +83,11 @@ export const deviceStreamSessionAtom = Atom.family((key: DeviceStreamKey) =>
     canvas.style.height = "100%";
     let frameListener: (() => void) | null = null;
     let controlRejectedListener: (() => void) | null = null;
-    let state = IDLE_DEVICE_STREAM_STATE;
+    const deviceKey = deviceScreenKey(key.environmentId, key.hostId, key.deviceId);
+    let state: DeviceStreamState = {
+      ...IDLE_DEVICE_STREAM_STATE,
+      screen: lastScreenByDevice.get(deviceKey) ?? null,
+    };
     let session: DeviceStreamSession;
     const update = (patch: Partial<DeviceStreamState>) => {
       state = { ...state, ...patch };
@@ -105,6 +113,7 @@ export const deviceStreamSessionAtom = Atom.family((key: DeviceStreamKey) =>
         onStatus: (status, detail) =>
           update({ status, detail, ...(status === "streaming" ? { hasFrame: true } : {}) }),
         onScreen: (screen) => {
+          lastScreenByDevice.set(deviceKey, screen);
           get.set(screenAtom, screen);
           update({ screen });
         },

@@ -50,9 +50,9 @@ function setup() {
     },
   );
   return {
-    view: () => (
+    view: (target?: ViewTarget) => (
       <RegistryContext.Provider value={registry}>
-        <div style={{ width: 400, height: 800 }}>{view()}</div>
+        <div style={{ width: 400, height: 800 }}>{view(target)}</div>
       </RegistryContext.Provider>
     ),
     [Symbol.dispose]() {
@@ -63,9 +63,9 @@ function setup() {
       decoder[Symbol.dispose]();
     },
     touches,
-    async configure(inputUnavailable = false) {
+    async configure(inputUnavailable = false, orientation = "portrait") {
       const json = new TextEncoder().encode(
-        JSON.stringify({ width: 400, height: 800, orientation: "portrait", inputUnavailable }),
+        JSON.stringify({ width: 400, height: 800, orientation, inputUnavailable }),
       );
       const packet = new Uint8Array(1 + json.length);
       packet[0] = 0x82;
@@ -77,12 +77,15 @@ function setup() {
   };
 }
 
-function view() {
+type ViewTarget = { readonly deviceId: string; readonly viewId: string };
+
+function view(target?: ViewTarget) {
   return (
     <DeviceStreamView
       hostId="local"
       environmentId={EnvironmentId.make("test")}
-      deviceId="test"
+      deviceId={target?.deviceId ?? "test"}
+      {...(target ? { viewId: target.viewId } : {})}
       platform="ios"
       visible
       allowPhoneView={false}
@@ -148,3 +151,19 @@ it.each(["pointerup"])(
     ]);
   },
 );
+
+it("starts a remounted view in the orientation the device last reported", async () => {
+  using input = setup();
+  const media = (container: HTMLElement) => container.querySelector("canvas")!.parentElement!;
+  {
+    await using screen = await render(
+      input.view({ deviceId: "rotated", viewId: "first" }),
+      options,
+    );
+    await act(() => input.configure(false, "landscape_left"));
+    expect(media(screen.container).style.transform).toBe("rotate(90deg)");
+  }
+  // iOS reports orientation on the input socket, so the new view gets no config here.
+  await using screen = await render(input.view({ deviceId: "rotated", viewId: "second" }), options);
+  expect(media(screen.container).style.transform).toBe("rotate(90deg)");
+});

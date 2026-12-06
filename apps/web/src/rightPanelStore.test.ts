@@ -101,10 +101,17 @@ describe("rightPanelStore", () => {
       "device:macmini:ios-1",
     ]);
     store.renameDevice(refA, "device:nucbox:emulator-5580", "Android test");
+    store.setDeviceToolsOpen(refA, "device:nucbox:emulator-5580", true);
+    store.openDevice(refA, ios);
     store.openDevice(refA, android);
     state = selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA);
     expect(state.surfaces).toHaveLength(2);
-    expect(state.surfaces[0]).toMatchObject({ title: "Android test", target: android });
+    expect(state.surfaces[0]).toMatchObject({
+      title: "Android test",
+      target: android,
+      toolsOpen: true,
+    });
+    expect(state.surfaces[1]).not.toHaveProperty("toolsOpen");
     expect(state.activeSurfaceId).toBe("device:nucbox:emulator-5580");
     store.closeSurface(refA, state.activeSurfaceId!);
     expect(
